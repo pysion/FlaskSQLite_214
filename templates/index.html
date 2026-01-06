@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Buku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class="title">Daftar Buku</h1>
+    <div class="actions">
+        <a href="{{ url_for('add') }}"><button class="btn primary">+ Tambah Buku</button></a>
+    </div>
+    <br>
+    <div class="card-list">
+        {% if books %}
+            {% for book in books %}
+            <div class="card">
+                <h3>{{ book.judul }}</h3>  <!-- Perbaikan: b_judd1 -> book.judul -->
+                <p>Penulis: {{ book.penulis }}</p>  <!-- Perbaikan: b_penulis -> book.penulis -->
+                <div class="card-actions">
+                    <a href="{{ url_for('edit', id=book.id) }}"><button class="btn">Edit</button></a>  <!-- Perbaikan: ideb.id -> book.id -->
+                    <a href="{{ url_for('delete', id=book.id) }}" 
+                       onclick="return confirm('Hapus buku ini?')">
+                        <button class="btn danger">Hapus</button>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">Belum ada buku 😊</p>  <!-- Perbaikan: @ -> 😊 -->
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
